@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Planner - Planificator Nuntă</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1 class="logo">💒 Wedding Planner</h1>
+            <p class="tagline">Planifică-ți nunta perfectă cu ajutorul AI</p>
+            <div class="api-key-section">
+                <input type="password" id="apiKey" placeholder="Introdu cheia API Google AI Studio" class="api-input">
+                <button id="saveApiKey" class="btn btn-primary">Salvează</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <nav class="tabs">
+                <button class="tab active" data-tab="overview">Prezentare</button>
+                <button class="tab" data-tab="budget">Buget</button>
+                <button class="tab" data-tab="guests">Invitați</button>
+                <button class="tab" data-tab="timeline">Timeline</button>
+                <button class="tab" data-tab="checklist">Checklist</button>
+                <button class="tab" data-tab="ai-assistant">Asistent AI</button>
+            </nav>
+
+            <section id="overview" class="tab-content active">
+                <div class="welcome-card">
+                    <h2>Bine ai venit în Wedding Planner!</h2>
+                    <p>Folosește acest instrument pentru a-ți organiza nunta pas cu pas. Ai la dispoziție:</p>
+                    <ul>
+                        <li><strong>Buget</strong> - Urmărește cheltuielile și alocările</li>
+                        <li><strong>Invitați</strong> - Gestionează lista de invitați</li>
+                        <li><strong>Timeline</strong> - Planifică evenimentele în timp</li>
+                        <li><strong>Checklist</strong> - Sarcini de finalizat</li>
+                        <li><strong>Asistent AI</strong> - Sugestii personalizate cu Google AI</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="budget" class="tab-content">
+                <div class="budget-section">
+                    <h2>Buget Nuntă</h2>
+                    <div class="budget-summary">
+                        <div class="budget-card">
+                            <span class="label">Buget Total</span>
+                            <span id="totalBudget" class="value">0</span> lei
+                        </div>
+                        <div class="budget-card">
+                            <span class="label">Cheltuit</span>
+                            <span id="spentBudget" class="value spent">0</span> lei
+                        </div>
+                        <div class="budget-card">
+                            <span class="label">Rămas</span>
+                            <span id="remainingBudget" class="value remaining">0</span> lei
+                        </div>
+                    </div>
+                    <div class="budget-input">
+                        <input type="number" id="budgetAmount" placeholder="Buget total (lei)">
+                        <button id="setBudget" class="btn btn-primary">Setează Buget</button>
+                    </div>
+                    <div class="expense-list">
+                        <h3>Cheltuieli</h3>
+                        <div class="add-expense">
+                            <input type="text" id="expenseName" placeholder="Categorie (ex: Sală)">
+                            <input type="number" id="expenseAmount" placeholder="Sumă (lei)">
+                            <button id="addExpense" class="btn btn-secondary">Adaugă</button>
+                        </div>
+                        <ul id="expensesList"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="guests" class="tab-content">
+                <div class="guests-section">
+                    <h2>Lista Invitați</h2>
+                    <div class="add-guest">
+                        <input type="text" id="guestName" placeholder="Nume invitat">
+                        <input type="email" id="guestEmail" placeholder="Email">
+                        <select id="guestStatus">
+                            <option value="invitat">Invitat</option>
+                            <option value="confirmat">Confirmat</option>
+                            <option value="refuzat">Refuzat</option>
+                        </select>
+                        <button id="addGuest" class="btn btn-primary">Adaugă</button>
+                    </div>
+                    <div class="guests-stats">
+                        <span>Total: <strong id="totalGuests">0</strong></span>
+                        <span>Confirmați: <strong id="confirmedGuests">0</strong></span>
+                    </div>
+                    <ul id="guestsList"></ul>
+                </div>
+            </section>
+
+            <section id="timeline" class="tab-content">
+                <div class="timeline-section">
+                    <h2>Timeline Nuntă</h2>
+                    <div class="add-event">
+                        <input type="text" id="eventName" placeholder="Eveniment">
+                        <input type="datetime-local" id="eventDate">
+                        <input type="text" id="eventLocation" placeholder="Locație">
+                        <button id="addEvent" class="btn btn-primary">Adaugă</button>
+                    </div>
+                    <div class="timeline" id="timelineList"></div>
+                </div>
+            </section>
+
+            <section id="checklist" class="tab-content">
+                <div class="checklist-section">
+                    <h2>Checklist Nuntă</h2>
+                    <div class="add-task">
+                        <input type="text" id="taskName" placeholder="Sarcină de făcut">
+                        <select id="taskCategory">
+                            <option value="general">General</option>
+                            <option value="documente">Documente</option>
+                            <option value="catering">Catering</option>
+                            <option value="decor">Decor</option>
+                            <option value="fotograf">Fotograf</option>
+                            <option value="muzica">Muzică</option>
+                        </select>
+                        <button id="addTask" class="btn btn-primary">Adaugă</button>
+                    </div>
+                    <ul id="checklistItems"></ul>
+                </div>
+            </section>
+
+            <section id="ai-assistant" class="tab-content">
+                <div class="ai-section">
+                    <h2>Asistent AI - Google AI Studio</h2>
+                    <p class="ai-description">Pune întrebări despre planificarea nunții și primește sugestii personalizate. Exemplu: "Ce flori sunt de sezon în iunie?" sau "Câte invitați ar trebui să am pentru o sală de 200 persoane?"</p>
+                    <div class="chat-container">
+                        <div id="aiMessages" class="ai-messages"></div>
+                        <div class="ai-input-area">
+                            <textarea id="aiInput" placeholder="Scrie întrebarea ta despre nuntă..." rows="3"></textarea>
+                            <button id="sendAiMessage" class="btn btn-primary">Trimite</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
