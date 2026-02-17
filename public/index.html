@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Planner AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>Wedding Planner AI</h1>
+        <p>
+          Completeaza detaliile nuntii, iar aplicatia iti genereaza un plan
+          complet folosind Google AI Studio (Gemini API).
+        </p>
+      </section>
+
+      <section class="card">
+        <form id="planner-form">
+          <div class="grid">
+            <label>
+              Numele cuplului
+              <input
+                name="coupleNames"
+                type="text"
+                placeholder="Ex: Ana & Mihai"
+                required
+              />
+            </label>
+
+            <label>
+              Data nuntii
+              <input name="weddingDate" type="date" />
+            </label>
+
+            <label>
+              Locatia
+              <input
+                name="location"
+                type="text"
+                placeholder="Ex: Bucuresti, Snagov"
+              />
+            </label>
+
+            <label>
+              Buget estimat (EUR)
+              <input
+                name="budget"
+                type="number"
+                min="0"
+                step="100"
+                placeholder="Ex: 20000"
+              />
+            </label>
+
+            <label>
+              Numar invitati
+              <input
+                name="guestCount"
+                type="number"
+                min="10"
+                step="1"
+                placeholder="Ex: 140"
+              />
+            </label>
+
+            <label>
+              Stil nunta
+              <select name="style">
+                <option value="">Alege stilul</option>
+                <option value="clasic elegant">Clasic elegant</option>
+                <option value="modern minimalist">Modern minimalist</option>
+                <option value="boho chic">Boho chic</option>
+                <option value="rustic">Rustic</option>
+                <option value="luxury">Luxury</option>
+                <option value="destination wedding">Destination wedding</option>
+              </select>
+            </label>
+
+            <label>
+              Limba raspuns
+              <select name="language">
+                <option value="romana" selected>Romana</option>
+                <option value="engleza">Engleza</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Prioritati principale
+            <textarea
+              name="priorities"
+              rows="3"
+              placeholder="Ex: muzica live, experienta invitati, decor memorabil"
+            ></textarea>
+          </label>
+
+          <label>
+            Elemente obligatorii
+            <textarea
+              name="mustHave"
+              rows="3"
+              placeholder="Ex: candy bar, photo booth, meniu vegetarian"
+            ></textarea>
+          </label>
+
+          <label>
+            Constrangeri / limitari
+            <textarea
+              name="constraints"
+              rows="3"
+              placeholder="Ex: locatie inchisa dupa ora 23:00, transport invitati"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="generate-btn" type="submit">Genereaza planul</button>
+            <button id="copy-btn" type="button" class="secondary" disabled>
+              Copiaza rezultatul
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card output">
+        <div class="output-header">
+          <h2>Planul tau</h2>
+          <span id="model-badge">Model: -</span>
+        </div>
+        <p id="status">
+          Completeaza formularul si apasa pe "Genereaza planul".
+        </p>
+        <pre id="result"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
