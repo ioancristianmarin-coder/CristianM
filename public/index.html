@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificator Nuntă AI - Organizează nunta perfectă</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Setări</h2>
+                <button class="modal-close" onclick="closeSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiKeyInput">Cheia API Google Gemini</label>
+                    <input type="password" id="apiKeyInput" placeholder="Introdu cheia API...">
+                    <p class="form-hint">
+                        Obține cheia de la 
+                        <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>
+                    </p>
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()">Salvează</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💍</span>
+                    <div>
+                        <h1 class="logo-text">Nunta AI</h1>
+                        <p class="logo-sub">Planificatorul tău inteligent</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="chat" onclick="switchPage('chat')">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Asistent AI</span>
+                </button>
+                <button class="nav-item" data-page="suggestions" onclick="switchPage('suggestions')">
+                    <span class="nav-icon">✨</span>
+                    <span class="nav-text">Sugestii AI</span>
+                </button>
+                <button class="nav-item" data-page="checklist" onclick="switchPage('checklist')">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Checklist</span>
+                </button>
+                <button class="nav-item" data-page="budget" onclick="switchPage('budget')">
+                    <span class="nav-icon">💰</span>
+                    <span class="nav-text">Buget</span>
+                </button>
+                <button class="nav-item" data-page="guests" onclick="switchPage('guests')">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Invitați</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item" onclick="openSettings()">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Setări</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <button class="hamburger" onclick="toggleSidebar()">☰</button>
+            <span class="mobile-title">💍 Nunta AI</span>
+            <button class="settings-btn" onclick="openSettings()">⚙️</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Chat Page -->
+            <div class="page active" id="page-chat">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>Asistentul tău de Nuntă</h2>
+                        <p>Întreabă-mă orice despre organizarea nunții!</p>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="message-avatar">💍</div>
+                            <div class="message-content">
+                                <p>Bună! Sunt <strong>Nunta AI</strong>, asistentul tău personal pentru planificarea nunții perfecte! 🎊</p>
+                                <p>Te pot ajuta cu:</p>
+                                <ul>
+                                    <li>Alegerea locației și a restaurantului</li>
+                                    <li>Planificarea bugetului</li>
+                                    <li>Meniul și tortul de nuntă</li>
+                                    <li>Rochia de mireasă și costumul mirelui</li>
+                                    <li>Decorațiuni și aranjamente florale</li>
+                                    <li>Muzică și divertisment</li>
+                                    <li>Tradiții românești</li>
+                                    <li>Și multe altele!</li>
+                                </ul>
+                                <p>Cu ce te pot ajuta astăzi? 😊</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <textarea 
+                                id="chatInput" 
+                                placeholder="Scrie întrebarea ta aici..." 
+                                rows="1"
+                                onkeydown="handleChatKeydown(event)"
+                            ></textarea>
+                            <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 2L11 13"></path>
+                                    <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="chat-disclaimer">Powered by Google Gemini AI</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions Page -->
+            <div class="page" id="page-suggestions">
+                <div class="page-header">
+                    <h2>Sugestii AI pentru Nuntă</h2>
+                    <p>Alege o categorie și primește sugestii personalizate de la AI</p>
+                </div>
+                <div class="suggestions-grid">
+                    <div class="suggestion-card" onclick="getSuggestion('venue')">
+                        <span class="suggestion-icon">🏰</span>
+                        <h3>Locații</h3>
+                        <p>Sugestii de locații pentru nuntă</p>
+                    </div>
+                    <div class="suggestion-card" onclick="getSuggestion('menu')">
+                        <span class="suggestion-icon">🍽️</span>
+                        <h3>Meniu</h3>
+                        <p>Propuneri de meniu complet</p>
+                    </div>
+                    <div class="suggestion-card" onclick="getSuggestion('theme')">
+                        <span class="suggestion-icon">🎨</span>
+                        <h3>Teme & Decorațiuni</h3>
+                        <p>Concepte și teme pentru nuntă</p>
+                    </div>
+                    <div class="suggestion-card" onclick="getSuggestion('music')">
+                        <span class="suggestion-icon">🎵</span>
+                        <h3>Muzică</h3>
+                        <p>Recomandări muzicale</p>
+                    </div>
+                    <div class="suggestion-card" onclick="getSuggestion('timeline')">
+                        <span class="suggestion-icon">📅</span>
+                        <h3>Timeline</h3>
+                        <p>Plan de organizare pe 12 luni</p>
+                    </div>
+                    <div class="suggestion-card" onclick="getSuggestion('budget')">
+                        <span class="suggestion-icon">💶</span>
+                        <h3>Plan Buget</h3>
+                        <p>Planificare detaliată a bugetului</p>
+                    </div>
+                    <div class="suggestion-card" onclick="getSuggestion('traditions')">
+                        <span class="suggestion-icon">🇷🇴</span>
+                        <h3>Tradiții</h3>
+                        <p>Obiceiuri românești de nuntă</p>
+                    </div>
+                </div>
+                <div class="suggestion-details-input">
+                    <label for="suggestionDetails">Detalii suplimentare (opțional):</label>
+                    <input type="text" id="suggestionDetails" placeholder="Ex: buget 20000 EUR, 120 invitați, zonă București...">
+                </div>
+                <div class="suggestion-result" id="suggestionResult">
+                    <div class="suggestion-placeholder">
+                        <span class="placeholder-icon">✨</span>
+                        <p>Alege o categorie de mai sus pentru a primi sugestii personalizate de la AI</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist Page -->
+            <div class="page" id="page-checklist">
+                <div class="page-header">
+                    <h2>Checklist Nuntă</h2>
+                    <p>Organizează-ți toate taskurile pentru ziua cea mare</p>
+                </div>
+                <div class="checklist-controls">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="checklistProgress"></div>
+                        </div>
+                        <span class="progress-text" id="checklistProgressText">0% completat</span>
+                    </div>
+                    <div class="checklist-actions">
+                        <input type="text" id="newTaskInput" placeholder="Adaugă un task nou..." onkeydown="if(event.key==='Enter')addTask()">
+                        <select id="newTaskCategory">
+                            <option value="12-luni">12 luni înainte</option>
+                            <option value="9-luni">9 luni înainte</option>
+                            <option value="6-luni">6 luni înainte</option>
+                            <option value="3-luni">3 luni înainte</option>
+                            <option value="1-luna">1 lună înainte</option>
+                            <option value="1-sapt">1 săptămână înainte</option>
+                            <option value="ziua">Ziua nunții</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="addTask()">Adaugă</button>
+                    </div>
+                </div>
+                <div class="checklist-sections" id="checklistSections">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Budget Page -->
+            <div class="page" id="page-budget">
+                <div class="page-header">
+                    <h2>Planificator Buget</h2>
+                    <p>Gestionează cheltuielile pentru nuntă</p>
+                </div>
+                <div class="budget-summary">
+                    <div class="budget-card total">
+                        <span class="budget-label">Buget Total</span>
+                        <span class="budget-amount" id="totalBudget">0 RON</span>
+                        <button class="btn-small" onclick="editTotalBudget()">Modifică</button>
+                    </div>
+                    <div class="budget-card spent">
+                        <span class="budget-label">Cheltuit</span>
+                        <span class="budget-amount" id="totalSpent">0 RON</span>
+                    </div>
+                    <div class="budget-card remaining">
+                        <span class="budget-label">Rămas</span>
+                        <span class="budget-amount" id="totalRemaining">0 RON</span>
+                    </div>
+                </div>
+                <div class="budget-progress-container">
+                    <div class="budget-progress-bar">
+                        <div class="budget-progress-fill" id="budgetProgressFill"></div>
+                    </div>
+                </div>
+                <div class="budget-controls">
+                    <h3>Adaugă Cheltuială</h3>
+                    <div class="budget-form">
+                        <input type="text" id="expenseName" placeholder="Denumire (ex: Restaurant)">
+                        <select id="expenseCategory">
+                            <option value="Locație">Locație / Restaurant</option>
+                            <option value="Îmbrăcăminte">Îmbrăcăminte</option>
+                            <option value="Decorațiuni">Decorațiuni / Flori</option>
+                            <option value="Foto/Video">Foto / Video</option>
+                            <option value="Muzică">Muzică / DJ</option>
+                            <option value="Tort">Tort / Candy Bar</option>
+                            <option value="Invitații">Invitații / Tipărituri</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Bijuterii">Bijuterii / Verighete</option>
+                            <option value="Luna de miere">Luna de miere</option>
+                            <option value="Altele">Altele</option>
+                        </select>
+                        <input type="number" id="expenseAmount" placeholder="Sumă (RON)">
+                        <button class="btn btn-primary" onclick="addExpense()">Adaugă</button>
+                    </div>
+                </div>
+                <div class="expenses-list" id="expensesList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Guests Page -->
+            <div class="page" id="page-guests">
+                <div class="page-header">
+                    <h2>Lista Invitaților</h2>
+                    <p>Gestionează lista de invitați</p>
+                </div>
+                <div class="guests-summary">
+                    <div class="guest-stat">
+                        <span class="guest-stat-number" id="totalGuests">0</span>
+                        <span class="guest-stat-label">Total invitați</span>
+                    </div>
+                    <div class="guest-stat confirmed">
+                        <span class="guest-stat-number" id="confirmedGuests">0</span>
+                        <span class="guest-stat-label">Confirmați</span>
+                    </div>
+                    <div class="guest-stat pending">
+                        <span class="guest-stat-number" id="pendingGuests">0</span>
+                        <span class="guest-stat-label">În așteptare</span>
+                    </div>
+                    <div class="guest-stat declined">
+                        <span class="guest-stat-number" id="declinedGuests">0</span>
+                        <span class="guest-stat-label">Nu vin</span>
+                    </div>
+                </div>
+                <div class="guests-controls">
+                    <div class="guests-form">
+                        <input type="text" id="guestName" placeholder="Nume invitat">
+                        <input type="number" id="guestCount" placeholder="Nr. persoane" min="1" value="1">
+                        <select id="guestSide">
+                            <option value="mire">Partea mirelui</option>
+                            <option value="mireasă">Partea miresei</option>
+                        </select>
+                        <select id="guestStatus">
+                            <option value="pending">În așteptare</option>
+                            <option value="confirmed">Confirmat</option>
+                            <option value="declined">Nu vine</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="addGuest()">Adaugă</button>
+                    </div>
+                </div>
+                <div class="guests-filter">
+                    <button class="filter-btn active" onclick="filterGuests('all')">Toți</button>
+                    <button class="filter-btn" onclick="filterGuests('confirmed')">Confirmați</button>
+                    <button class="filter-btn" onclick="filterGuests('pending')">În așteptare</button>
+                    <button class="filter-btn" onclick="filterGuests('declined')">Nu vin</button>
+                    <button class="filter-btn" onclick="filterGuests('mire')">Partea mirelui</button>
+                    <button class="filter-btn" onclick="filterGuests('mireasă')">Partea miresei</button>
+                </div>
+                <div class="guests-list" id="guestsList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
